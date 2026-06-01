@@ -1,98 +1,120 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function LoginScreen() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [erro, setErro] = useState("");
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
+  async function entrar() {
+    if (email === "fiap@teste.com" && senha === "123456") {
+      await AsyncStorage.setItem("@routevisionai_user", email);
+      router.push("/dashboard");
+    } else {
+      setErro("E-mail ou senha inválidos.");
+    }
   }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <Image
+        source={require("../../assets/images/routevisionai-logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
+      />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Text style={styles.title}>RouteVisionAI</Text>
+      <Text style={styles.subtitle}>Rotas inteligentes com clima, satélite e IA.</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <TextInput
+        style={styles.input}
+        placeholder="E-mail"
+        placeholderTextColor="#8A8FA3"
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+      />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <TextInput
+        style={styles.input}
+        placeholder="Senha"
+        placeholderTextColor="#8A8FA3"
+        value={senha}
+        onChangeText={setSenha}
+        secureTextEntry
+      />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      {erro !== "" && <Text style={styles.error}>{erro}</Text>}
+
+      <TouchableOpacity style={styles.button} onPress={entrar}>
+        <Text style={styles.buttonText}>Entrar</Text>
+      </TouchableOpacity>
+
+      <Text style={styles.testUser}>Teste: fiap@teste.com / 123456</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#050816",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  logo: {
+    width: 220,
+    height: 160,
+    marginBottom: 20,
   },
   title: {
-    textAlign: 'center',
+    color: "#FFFFFF",
+    fontSize: 34,
+    fontWeight: "bold",
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    color: "#A7B0C8",
+    fontSize: 15,
+    textAlign: "center",
+    marginTop: 8,
+    marginBottom: 30,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  input: {
+    width: "100%",
+    maxWidth: 420,
+    backgroundColor: "#111827",
+    color: "#FFFFFF",
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: "#1F2A44",
+  },
+  error: {
+    color: "#FF4D6D",
+    marginBottom: 10,
+    fontWeight: "bold",
+  },
+  button: {
+    width: "100%",
+    maxWidth: 420,
+    backgroundColor: "#00D4FF",
+    padding: 16,
+    borderRadius: 14,
+    alignItems: "center",
+    marginTop: 8,
+  },
+  buttonText: {
+    color: "#050816",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  testUser: {
+    color: "#A7B0C8",
+    marginTop: 18,
+    fontSize: 13,
   },
 });

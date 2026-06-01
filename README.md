@@ -1,56 +1,149 @@
-# Welcome to your Expo app 👋
+# 🚀 RouteVisionAI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📌 Sobre o Projeto
 
-## Get started
+O RouteVisionAI é uma plataforma mobile desenvolvida em React Native com Expo que utiliza conceitos de Inteligência Artificial, análise climática, dados satelitais e logística inteligente para auxiliar empresas na tomada de decisões sobre rotas de transporte.
 
-1. Install dependencies
+A solução busca reduzir riscos operacionais, custos logísticos, emissões de CO₂ e atrasos causados por fatores como clima, trânsito, acidentes e áreas de risco.
 
-   ```bash
-   npm install
-   ```
+O projeto foi desenvolvido como parte do desafio "Exploração Espacial e Soluções para a Terra", proposto na disciplina de Mobile Development e IoT da FIAP.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🌎 Problema
 
-In the output, you'll find options to open the app in a
+Empresas de logística enfrentam diariamente desafios como:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* Enchentes
+* Trânsito intenso
+* Acidentes
+* Áreas com alto índice de roubo
+* Atrasos operacionais
+* Aumento do consumo de combustível
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Esses fatores geram prejuízos financeiros e impactos ambientais significativos.
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 💡 Solução
+
+O RouteVisionAI combina:
+
+* Dados satelitais
+* Informações climáticas
+* Inteligência Artificial
+* Geolocalização
+* Histórico de riscos
+
+para recomendar rotas mais seguras, econômicas e sustentáveis.
+
+---
+
+## ✨ Funcionalidades
+
+### 🔐 Login
+
+* Autenticação com usuário de teste
+* Persistência utilizando AsyncStorage
+
+### 📊 Dashboard Inteligente
+
+* Indicadores operacionais
+* Rotas analisadas
+* Economia estimada
+* CO₂ evitado
+* Última análise realizada
+
+### 🛣️ Planejamento de Rota
+
+* Origem e destino
+* Simulação de análise inteligente
+* Classificação de risco
+* Tempo estimado
+* Economia prevista
+* Emissão de CO₂ evitada
+
+### 🛰️ Mapa de Risco
+
+* Simulação de monitoramento utilizando dados climáticos e satelitais
+* Áreas classificadas por nível de risco
+
+### 📚 Histórico
+
+* Armazenamento local das rotas analisadas
+* Persistência com AsyncStorage
+* Consulta e remoção do histórico
+
+### 👤 Perfil
+
+* Informações do usuário
+* Informações do projeto
+* Logout
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* React Native
+* Expo
+* Expo Router
+* TypeScript
+* AsyncStorage
+* Expo Linear Gradient
+* Expo Vector Icons
+
+---
+
+## 👥 Integrantes
+
+* Lorenzzo Vendruscolo Dias — RM558305
+* Gabriel Martins Vannucci — RM556883
+* Miguel Marques Lourenço — RM555426
+* Pedro Henrique Ferronato — RM554757
+* Athos Rodrigues Alves — RM555515
+
+---
+
+## ▶️ Como Executar
+
+### Instalar dependências
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Executar o projeto
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Executar no navegador
 
-## Learn more
+```bash
+npx expo start --web
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🔑 Usuário de Teste
 
-## Join the community
+**E-mail**
 
-Join our community of developers creating universal apps.
+```text
+fiap@teste.com
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Senha**
+
+```text
+123456
+```
+
+---
+
+## 📷 Protótipo
+
+RouteVisionAI
+
+
